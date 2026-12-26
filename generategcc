@@ -3,7 +3,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 readonly languages=(c cpp asm rust)
-# cmake reserved target names plus files the binary would overwrite in the project root
+# cmake targets and names the binary would overwrite
 readonly cmakeReserved=(all clean depend edit_cache help install package preinstall rebuild_cache build include out src)
 readonly strictFlags='-Wall -Wextra -Wshadow -Wconversion -Wsign-conversion
 	-Wcast-align -Wformat=2 -Wundef -pedantic -fstack-protector-strong'
@@ -103,7 +103,7 @@ langRust()
 {
 	create=createCargo
 	tools=(cargo)
-	# cargo validates package names itself before creating anything
+	# cargo validates package names itself
 	reserved=()
 	arch=
 	sample='fn main() {
@@ -232,7 +232,6 @@ createCargo()
 	cd "$projectName"
 	printf '%s\n' "$sample" >src/main.rs
 
-	# camelCase function names need non_snake_case allowed
 	cat >>Cargo.toml <<-'EOF'
 
 	[lints.rust]
@@ -295,7 +294,7 @@ done
 require git
 
 if [[ -t 0 ]]; then
-	# disable the kitty keyboard protocol so single key reads return plain characters
+	# disables the kitty keyboard protocol
 	printf '\e[>0u' >/dev/tty 2>/dev/null || true
 	trap 'printf "\e[<u" >/dev/tty 2>/dev/null || true' EXIT
 fi
