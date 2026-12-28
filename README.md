@@ -2,11 +2,11 @@
 
 Scripts that I use to generate project environments for various languages
 
-### Post script execution instructions for git / GitHub (optional)
+### After running a script: git and GitHub (optional)
 
-- [1] install github-cli package _(Varies by package manager)_
-- [2] gh auth login _(Follow instructions once command is executed, then proceed)_
-- [3] git add .
-- [4] git commit -m "init" _(First time project creation)_
-- [5] git remote add origin _<url>_.git
-- [6] git push -u origin master _(Yours might be "main", but mine is configured to be "master")_
+1. Install the github-cli package (the command varies by package manager)
+2. `gh auth login`, then follow the prompts
+3. `git add .`
+4. `git commit -m "init"` (first commit of a new project)
+5. `git remote add origin <url>.git`
+6. `git push -u origin master` (yours might be "main", mine is "master")
