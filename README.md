@@ -1,12 +1,12 @@
-# Project generator shell scripts
+# project-generator-scripts
 
-Scripts that I use to generate project environments for various languages
+`generategcc` sets up a new C, C++, x86_64 assembly or Rust project the way I like it: git repo, strict compiler warnings or lints, a hello world, and a first build and run.
 
-### After running a script: git and GitHub (optional)
+```sh
+./generategcc                       # asks for language and name
+./generategcc -n myproject -l cpp -y
+```
 
-1. Install the github-cli package (the command varies by package manager)
-2. `gh auth login`, then follow the prompts
-3. `git add .`
-4. `git commit -m "init"` (first commit of a new project)
-5. `git remote add origin <url>.git`
-6. `git push -u origin master` (yours might be "main", mine is "master")
+`-l` takes `c`, `cpp`, `asm` or `rust`. It needs git, plus cmake and gcc for C and C++, cmake, nasm and ld for assembly, or cargo for Rust.
+
+C, C++ and assembly projects get a `build` script. Run `./build` for a release build or `./build Debug`.
